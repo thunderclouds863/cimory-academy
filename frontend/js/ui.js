@@ -23,7 +23,9 @@ const UI = (() => {
     arrow:  '<path d="M9 6l6 6-6 6"/>',
     arrowLeft: '<path d="M15 6l-6 6 6 6"/>',
     menu:   '<path d="M4 7h16M4 12h16M4 17h16"/>',
-    chart: '<path d="M3 3v18h18"/><path d="M7 14l3-3 4 4 5-6"/>'
+    chart:  '<path d="M3 3v18h18"/><path d="M7 14l3-3 4 4 5-6"/>',
+    eye:    '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+    eyeOff: '<path d="M10.7 5.1A10.6 10.6 0 0 1 12 5c6.5 0 10 7 10 7a18.5 18.5 0 0 1-3.2 4.3"/><path d="M6.6 6.6A18.5 18.5 0 0 0 2 12s3.5 7 10 7a10.2 10.2 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/>'
   };
   const icon = (name, size = 22) =>
     `<svg class="ic" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[name] || ""}</svg>`;

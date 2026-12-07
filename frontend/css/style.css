@@ -367,6 +367,13 @@ img{max-width:100%;display:block}
 .field input{width:100%; padding:14px 16px; border-radius:14px; background:rgba(255,255,255,.05);
   border:2px solid var(--line-2); color:var(--text); font-size:15px; font-family:inherit}
 .field input:focus{outline:none; border-color:var(--blue)}
+.pw-wrap{position:relative; display:flex; align-items:center}
+.pw-wrap input{padding-right:48px}
+.pw-toggle{position:absolute; right:8px; top:50%; transform:translateY(-50%); width:36px; height:36px;
+  border:0; border-radius:10px; background:transparent; color:var(--muted); cursor:pointer;
+  display:grid; place-items:center; padding:0; transition:color .15s ease, background .15s ease}
+.pw-toggle:hover{color:var(--text); background:rgba(255,255,255,.08)}
+.pw-toggle:focus-visible{outline:2px solid var(--gold); outline-offset:1px}
 .login-card .btn{width:100%; justify-content:center; margin-top:6px}
 .login-err{background:rgba(237,29,36,.14); border:1px solid rgba(237,29,36,.5); color:#ffc9cb;
   padding:11px 14px; border-radius:12px; font-size:13.5px; font-weight:600; margin-bottom:16px; display:none}

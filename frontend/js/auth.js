@@ -1,6 +1,7 @@
 const Auth = (() => {
   const allowed = () => [
   "cimory.com", "cimorygroup.com", "kanzler.co.id", "macroprima.co.id",
+  "demo.local",
   "gmail.com", "googlemail.com", "yahoo.com", "yahoo.co.id",
   "outlook.com", "hotmail.com", "live.com", "icloud.com", "me.com"
 ];

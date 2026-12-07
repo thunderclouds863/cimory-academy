@@ -1603,7 +1603,10 @@
           </div>
           <div class="field">
             <label for="pw">Password</label>
-            <input id="pw" type="password" placeholder="••••••••" autocomplete="current-password">
+            <div class="pw-wrap">
+              <input id="pw" type="password" placeholder="••••••••" autocomplete="current-password">
+              <button type="button" class="pw-toggle" data-pw-toggle="pw" aria-label="Tampilkan password" aria-pressed="false">${UI.icon("eye", 18)}</button>
+            </div>
           </div>
           <button class="btn btn-red btn-lg" id="signInBtn">Masuk</button>
           <div style="text-align:center;margin-top:14px">
@@ -1652,6 +1655,8 @@
         return;
       }
 
+      document.getElementById("demo-akun")?.remove();
+
       if (!location.hash || location.hash === "" || location.hash === "#") {
         location.hash = "/dashboard";
       }
@@ -1677,6 +1682,7 @@
     ["email", "pw"].forEach((id) =>
       $("#" + id).addEventListener("keydown", (e) => { if (e.key === "Enter") submit(); })
     );
+    bindPasswordToggles(root);
     $("#email").focus();
 
     $("#showForgot").addEventListener("click", (e) => {
@@ -1731,6 +1737,21 @@
     $("#fpEmail").addEventListener("keydown", (e) => { if (e.key === "Enter") submitForgot(); });
   }
 
+  function bindPasswordToggles(scope = document) {
+    $$("[data-pw-toggle]", scope).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.pwToggle);
+        if (!input) return;
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        btn.innerHTML = UI.icon(show ? "eyeOff" : "eye", 18);
+        btn.setAttribute("aria-label", show ? "Sembunyikan password" : "Tampilkan password");
+        btn.setAttribute("aria-pressed", show ? "true" : "false");
+        input.focus();
+      });
+    });
+  }
+
   async function viewResetPassword(token) {
     root.innerHTML = `<div class="login-page"><div class="login-card">
       <div style="text-align:center"><div style="font-size:48px">⏳</div>
@@ -1761,11 +1782,17 @@
         <div class="login-msg" id="resetMsg"></div>
         <div class="field">
           <label for="rp1">Password Baru</label>
-          <input id="rp1" type="password" placeholder="Minimal 6 karakter">
+          <div class="pw-wrap">
+            <input id="rp1" type="password" placeholder="Minimal 6 karakter">
+            <button type="button" class="pw-toggle" data-pw-toggle="rp1" aria-label="Tampilkan password" aria-pressed="false">${UI.icon("eye", 18)}</button>
+          </div>
         </div>
         <div class="field">
           <label for="rp2">Ulangi Password</label>
-          <input id="rp2" type="password" placeholder="Ketik ulang password">
+          <div class="pw-wrap">
+            <input id="rp2" type="password" placeholder="Ketik ulang password">
+            <button type="button" class="pw-toggle" data-pw-toggle="rp2" aria-label="Tampilkan password" aria-pressed="false">${UI.icon("eye", 18)}</button>
+          </div>
         </div>
         <button class="btn btn-red btn-lg" id="saveResetBtn">Simpan Password</button>
       </div>
@@ -1798,6 +1825,7 @@
     ["rp1", "rp2"].forEach((id) =>
       $("#" + id).addEventListener("keydown", (e) => { if (e.key === "Enter") submit(); })
     );
+    bindPasswordToggles(root);
   }
 
   async function viewRewards() {
