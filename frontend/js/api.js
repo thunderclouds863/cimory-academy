@@ -32,18 +32,19 @@ const API = (() => {
       throw new Error("Tidak bisa konek ke server. Cek koneksi / server.");
     }
 
-    if (res.status === 401) {
-      setToken("");
-      localStorage.removeItem("csa_session");
-      throw new Error("Sesi habis, silakan login ulang.");
-    }
-
     let data = null;
     const ct = res.headers.get("content-type") || "";
     if (ct.includes("application/json")) {
       data = await res.json().catch(() => null);
     } else {
       data = await res.text().catch(() => null);
+    }
+
+    const isAuthCredentialCall = path === "/auth/login" || path === "/auth/change-password";
+    if (res.status === 401 && !isAuthCredentialCall && !opts.skipAuthRedirect) {
+      setToken("");
+      localStorage.removeItem("csa_session");
+      throw new Error("Sesi habis, silakan login ulang.");
     }
 
     if (!res.ok) {
